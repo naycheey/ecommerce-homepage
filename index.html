@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>ShopNow — Mobile Store</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="header">
+    <div class="header-left">
+      <button class="icon-btn" aria-label="Menu" id="menuBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <span class="logo">Shop<span>Now</span></span>
+    </div>
+    <div class="header-right">
+      <button class="icon-btn" aria-label="Search" id="searchToggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="icon-btn cart-btn" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge" id="cartBadge">3</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Search Bar (hidden by default) -->
+  <div class="search-bar" id="searchBar">
+    <input type="search" placeholder="Search products, brands..." />
+    <button class="search-submit">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+  </div>
+
+  <!-- Delivery Banner -->
+  <div class="delivery-banner">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    <span>Free delivery on orders over $50</span>
+    <button class="dismiss-btn" id="dismissBanner">✕</button>
+  </div>
+
+  <main>
+
+    <!-- Hero Carousel -->
+    <section class="hero-carousel" aria-label="Promotions">
+      <div class="carousel-track" id="carouselTrack">
+        <div class="carousel-slide slide-1">
+          <div class="slide-content">
+            <span class="slide-tag">New Collection</span>
+            <h2>Summer Styles<br/>Are Here</h2>
+            <p>Up to 40% off</p>
+            <button class="btn-primary">Shop Now</button>
+          </div>
+        </div>
+        <div class="carousel-slide slide-2">
+          <div class="slide-content">
+            <span class="slide-tag">Flash Sale</span>
+            <h2>Tech Deals<br/>Today Only</h2>
+            <p>Starting at $19.99</p>
+            <button class="btn-primary">Grab Deals</button>
+          </div>
+        </div>
+        <div class="carousel-slide slide-3">
+          <div class="slide-content">
+            <span class="slide-tag">Top Picks</span>
+            <h2>Weekend<br/>Essentials</h2>
+            <p>Free shipping included</p>
+            <button class="btn-primary">Explore</button>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-dots" id="carouselDots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section">
+      <div class="section-header">
+        <h3>Categories</h3>
+        <a href="#" class="see-all">See all</a>
+      </div>
+      <div class="categories-scroll">
+        <div class="category-chip active">All</div>
+        <div class="category-chip">Fashion</div>
+        <div class="category-chip">Electronics</div>
+        <div class="category-chip">Home</div>
+        <div class="category-chip">Beauty</div>
+        <div class="category-chip">Sports</div>
+        <div class="category-chip">Toys</div>
+      </div>
+      <div class="category-grid">
+        <div class="category-card cat-fashion">
+          <div class="cat-icon">👗</div>
+          <span>Fashion</span>
+        </div>
+        <div class="category-card cat-electronics">
+          <div class="cat-icon">📱</div>
+          <span>Electronics</span>
+        </div>
+        <div class="category-card cat-home">
+          <div class="cat-icon">🏠</div>
+          <span>Home</span>
+        </div>
+        <div class="category-card cat-beauty">
+          <div class="cat-icon">💄</div>
+          <span>Beauty</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flash Sale Countdown -->
+    <section class="flash-sale">
+      <div class="flash-header">
+        <span class="flash-title">⚡ Flash Sale</span>
+        <div class="countdown" id="countdown">
+          <div class="time-block"><span id="hours">02</span><small>HRS</small></div>
+          <span class="colon">:</span>
+          <div class="time-block"><span id="minutes">34</span><small>MIN</small></div>
+          <span class="colon">:</span>
+          <div class="time-block"><span id="seconds">59</span><small>SEC</small></div>
+        </div>
+      </div>
+      <div class="products-scroll">
+        <div class="product-card sale-card">
+          <div class="product-img img-1">
+            <span class="badge">-35%</span>
+            <button class="wishlist-btn" aria-label="Wishlist">♡</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Wireless Earbuds Pro</p>
+            <div class="price-row">
+              <span class="price">$25.99</span>
+              <span class="original-price">$39.99</span>
+            </div>
+            <div class="stars">★★★★☆ <span>(128)</span></div>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+        <div class="product-card sale-card">
+          <div class="product-img img-2">
+            <span class="badge">-20%</span>
+            <button class="wishlist-btn" aria-label="Wishlist">♡</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Smart Watch Series 5</p>
+            <div class="price-row">
+              <span class="price">$79.99</span>
+              <span class="original-price">$99.99</span>
+            </div>
+            <div class="stars">★★★★★ <span>(256)</span></div>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+        <div class="product-card sale-card">
+          <div class="product-img img-3">
+            <span class="badge">-50%</span>
+            <button class="wishlist-btn" aria-label="Wishlist">♡</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Portable Speaker</p>
+            <div class="price-row">
+              <span class="price">$34.50</span>
+              <span class="original-price">$69.00</span>
+            </div>
+            <div class="stars">★★★★☆ <span>(89)</span></div>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+        <div class="product-card sale-card">
+          <div class="product-img img-4">
+            <span class="badge">-15%</span>
+            <button class="wishlist-btn" aria-label="Wishlist">♡</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Noise-Cancel Headphones</p>
+            <div class="price-row">
+              <span class="price">$84.99</span>
+              <span class="original-price">$99.99</span>
+            </div>
+            <div class="stars">★★★★★ <span>(412)</span></div>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Promo Banner -->
+    <section class="promo-banner">
+      <div class="promo-text">
+        <span class="promo-tag">Limited Offer</span>
+        <h3>Get 15% off<br/>your first order</h3>
+        <p>Use code: <strong>WELCOME15</strong></p>
+        <button class="btn-white">Claim Offer</button>
+      </div>
+      <div class="promo-visual">🛍️</div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="section">
+      <div class="section-header">
+        <h3>Featured Products</h3>
+        <a href="#" class="see-all">See all</a>
+      </div>
+      <div class="featured-grid">
+        <div class="product-card featured-card">
+          <div class="product-img feat-img-1">
+            <span class="badge badge-new">New</span>
+            <button class="wishlist-btn" aria-label="Wishlist">♡</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Running Sneakers</p>
+            <div class="price-row">
+              <span class="price">$89.99</span>
+            </div>
+            <div class="stars">★★★★☆ <span>(74)</span></div>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+        <div class="product-card featured-card">
+          <div class="product-img feat-img-2">
+            <button class="wishlist-btn" aria-label="Wishlist">♡</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Leather Crossbody Bag</p>
+            <div class="price-row">
+              <span class="price">$54.00</span>
+            </div>
+            <div class="stars">★★★★★ <span>(193)</span></div>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+        <div class="product-card featured-card">
+          <div class="product-img feat-img-3">
+            <span class="badge badge-hot">Hot</span>
+            <button class="wishlist-btn" aria-label="Wishlist">♡</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Sunglasses UV400</p>
+            <div class="price-row">
+              <span class="price">$29.99</span>
+            </div>
+            <div class="stars">★★★★☆ <span>(61)</span></div>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+        <div class="product-card featured-card">
+          <div class="product-img feat-img-4">
+            <button class="wishlist-btn" aria-label="Wishlist">♡</button>
+          </div>
+          <div class="product-info">
+            <p class="product-name">Cotton Hoodie</p>
+            <div class="price-row">
+              <span class="price">$44.99</span>
+            </div>
+            <div class="stars">★★★★★ <span>(307)</span></div>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart(this)">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Strip -->
+    <section class="brands-section">
+      <p class="brands-label">Our Brands</p>
+      <div class="brands-scroll">
+        <div class="brand-logo">Nike</div>
+        <div class="brand-logo">Apple</div>
+        <div class="brand-logo">Samsung</div>
+        <div class="brand-logo">Adidas</div>
+        <div class="brand-logo">Zara</div>
+        <div class="brand-logo">Sony</div>
+      </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <section class="trust-section">
+      <div class="trust-item">
+        <div class="trust-icon">🔒</div>
+        <p>Secure<br/>Payment</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">↩️</div>
+        <p>Easy<br/>Returns</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">🚚</div>
+        <p>Fast<br/>Delivery</p>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">💬</div>
+        <p>24/7<br/>Support</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Drawer Overlay -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- Side Drawer -->
+  <nav class="side-drawer" id="sideDrawer" aria-label="Menu">
+    <div class="drawer-header">
+      <span class="logo">Shop<span>Now</span></span>
+      <button class="icon-btn close-drawer" id="closeDrawer">✕</button>
+    </div>
+    <div class="drawer-user">
+      <div class="avatar">JD</div>
+      <div>
+        <p class="user-name">Jane Doe</p>
+        <p class="user-email">jane@example.com</p>
+      </div>
+    </div>
+    <ul class="drawer-nav">
+      <li><a href="#">🏠 Home</a></li>
+      <li><a href="#">👗 Fashion</a></li>
+      <li><a href="#">📱 Electronics</a></li>
+      <li><a href="#">🏠 Home &amp; Living</a></li>
+      <li><a href="#">💄 Beauty</a></li>
+      <li><a href="#">⚽ Sports</a></li>
+      <li><a href="#">❤️ Wishlist</a></li>
+      <li><a href="#">📦 My Orders</a></li>
+      <li><a href="#">⚙️ Settings</a></li>
+    </ul>
+  </nav>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="Bottom navigation">
+    <button class="nav-item active">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="nav-item" id="searchNavBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <span>Search</span>
+    </button>
+    <button class="nav-item cart-nav">
+      <div class="nav-cart-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-badge" id="cartBadge2">3</span>
+      </div>
+      <span>Cart</span>
+    </button>
+    <button class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      <span>Wishlist</span>
+    </button>
+    <button class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
